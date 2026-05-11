@@ -344,7 +344,35 @@ body.opened .envelope-wrap {
 }
 
 @media (max-width: 880px) {
-  .photo { display: none; }
+  .photos-mobile {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+  .photo {
+    position: static !important;
+    width: min(110px, 30vw) !important;
+    transform: none !important;
+    opacity: 0;
+  }
+  .letter.show .photo {
+    opacity: 1;
+  }
+  .photo-left,
+  .photo-right {
+    top: auto !important;
+    left: auto !important;
+    right: auto !important;
+  }
+  .letter.show .photo-left {
+    transform: none !important;
+    transition-delay: .25s;
+  }
+  .letter.show .photo-right {
+    transform: none !important;
+    transition-delay: .4s;
+  }
 }
 
 .letter-card::before, .letter-card::after {
@@ -475,15 +503,17 @@ body.opened .envelope-wrap {
   </main>
 
   <div class="letter" id="letter">
-    <div class="photo photo-left" aria-hidden="true">
-      <img src="assets/foto-1.jpg" alt="">
-      <div class="photo-cap">com amor</div>
-    </div>
-    <div class="photo photo-right" aria-hidden="true">
-      <img src="assets/foto-2.jpg" alt="">
-      <div class="photo-cap">para sempre</div>
-    </div>
     <article class="letter-card">
+      <div class="photos-mobile">
+        <div class="photo photo-left" aria-hidden="true">
+          <img src="assets/foto-1.jpg" alt="">
+          <div class="photo-cap">com amor</div>
+        </div>
+        <div class="photo photo-right" aria-hidden="true">
+          <img src="assets/foto-2.jpg" alt="">
+          <div class="photo-cap">para sempre</div>
+        </div>
+      </div>
       <div class="lc-eyebrow">Para</div>
       <h1 class="lc-name">Bernadete</h1>
       <div class="lc-title">Feliz Dia das Mães</div>
